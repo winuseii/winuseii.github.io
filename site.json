@@ -1,0 +1,25 @@
+{
+  "name": "Vinu",
+  "handle": "winuseii",
+  "role": "Robotics / autonomy",
+  "tagline": "I build robots and measure what they do.",
+  "hero": [
+    "BUILDS",
+    "THINGS",
+    "THAT",
+    "MOVE"
+  ],
+  "location": "Amrita Vishwa Vidyapeetham, India",
+  "available": "Open to research and internship conversations",
+  "email": "winuseii@gmail.com",
+  "github": "https://github.com/winuseii",
+  "linkedin": "",
+  "cv": "",
+  "photo": "",
+  "about": [
+    "Mechanical engineering undergraduate working on autonomy and perception. SLAM, sensor fusion, navigation, and the mechanisms underneath them.",
+    "Everything on this page has a number attached. Not because numbers are impressive on their own, but because a claim without one is untestable, and I would rather you check than take my word for it.",
+    "Currently building toward semantic mobile manipulation: a robot that maps a space it has not seen, is asked in plain language for an object, and goes and picks it up."
+  ],
+  "footer": "Every project here shipped with a measured number, a video, and a public commit. Two out of three does not appear on this page."
+}
