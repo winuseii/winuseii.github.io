@@ -1,61 +1,29 @@
 {
-  "_comment": "One entry per shipped mission. The Ship Kit generates these. An entry with an empty 'number' will NOT appear in Selected work - it drops to the index at the bottom. That is deliberate.",
-  "_schema": {
-    "id": "mission code, e.g. M01",
-    "title": "what a stranger would call it",
-    "number": "the headline measured value WITH its unit. This is the gate.",
-    "numberLabel": "what the number is, 3-5 words, lowercase",
-    "blurb": "one or two sentences. What it is and why it was hard.",
-    "repo": "public repo URL",
-    "video": "video URL, 40 seconds",
-    "media": "optional path like media/m01.jpg. If empty, a number tile is generated.",
-    "tags": ["short", "lowercase"],
-    "kind": "project | research",
-    "featured": "true to show in Selected work",
-    "date": "YYYY-MM-DD"
-  },
-  "entries": [
+  "_note": "Main projects only. PATHS adds an entry here when you ship a quest marked as a main project. Entries with \"draft\": true show a Draft label.",
+  "projects": [
     {
-      "id": "M03",
-      "title": "Traffic light state machine",
-      "number": "26 mA to under 20 mA",
-      "numberLabel": "green branch current, corrected",
-      "blurb": "A state machine on an Arduino, and the first time I checked a design against a datasheet before building it. Looking up LED forward voltages unprompted showed the green branch would pull 26 mA through a part rated for 20. Fixed before it was wired.",
-      "repo": "https://github.com/winuseii/arduino-basics",
-      "video": "",
-      "media": "",
-      "tags": ["electronics", "state machines"],
-      "kind": "project",
-      "featured": true,
-      "date": "2026-07-24"
+      "id": "aether",
+      "title": "Aether",
+      "summary": "A personal AI assistant that runs locally on my laptop, reads my notes, and will eventually live in a robotic body.",
+      "status": "In progress",
+      "result": "",
+      "tags": ["Local LLMs", "Python", "Obsidian", "Context engineering"],
+      "links": [],
+      "date": "2026-09",
+      "draft": true
     },
     {
-      "id": "M02",
-      "title": "Button-controlled LED",
-      "number": "",
-      "numberLabel": "",
-      "blurb": "Input pull-ups and inverted logic. Predates the rule that every project states a metric, so it carries no number and does not appear above.",
-      "repo": "https://github.com/winuseii/arduino-basics",
-      "video": "",
-      "media": "",
-      "tags": ["electronics"],
-      "kind": "project",
-      "featured": false,
-      "date": "2026-07-23"
-    },
-    {
-      "id": "M01",
-      "title": "External LED blink",
-      "number": "",
-      "numberLabel": "",
-      "blurb": "The first one. No metric stated, so it is listed and not featured.",
-      "repo": "https://github.com/winuseii/arduino-basics",
-      "video": "",
-      "media": "",
-      "tags": ["electronics"],
-      "kind": "project",
-      "featured": false,
-      "date": "2026-07-13"
+      "id": "remento",
+      "title": "Remento",
+      "summary": "A spaced-repetition app for engineering coursework that handles formulas, enumerated lists and the traps attached to each equation.",
+      "status": "Live",
+      "result": "Six card types, SM-2 scheduling, row-level security",
+      "tags": ["JavaScript", "Supabase", "Postgres", "KaTeX"],
+      "links": [
+        { "label": "Code", "url": "https://github.com/winuseii/remento" }
+      ],
+      "date": "2026-09",
+      "draft": true
     }
   ]
 }

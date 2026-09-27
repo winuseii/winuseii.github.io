@@ -2,454 +2,103 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vinu - Robotics and autonomy</title>
-<meta name="description" content="Robotics and autonomy. Every project here has a measured number, a video and a public commit.">
-<meta property="og:title" content="Vinu - Robotics and autonomy">
-<meta property="og:description" content="Every project here has a measured number, a video and a public commit.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vinayak Anilkumar Rajitha · Robotics and AI</title>
+<meta name="description" content="Vinayak Anilkumar Rajitha: robotics and AI engineer in training. Mechanical engineering at Amrita Vishwa Vidyapeetham. I build things and measure them.">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Vinayak Anilkumar Rajitha · Robotics and AI">
+<meta property="og:description" content="Robotics and AI engineer in training. I build things and measure them.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a0b'/><circle cx='50' cy='50' r='26' fill='none' stroke='%23f0a93b' stroke-width='9'/></svg>">
-<style>
-:root{
- --bg:#0a0a0b; --bg2:#111113; --bg3:#17171a; --line:#232327; --line2:#33333a;
- --tx:#f0efec; --tx2:#98968f; --tx3:#5e5c58;
- --am:#f0a93b; --am2:#ffc76b; --am-dk:#2a1d08;
- --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
- --sans:"Helvetica Neue",-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif;
- --ease:cubic-bezier(.22,1,.36,1);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{background:var(--bg);color:var(--tx);font-family:var(--sans);font-size:16px;line-height:1.55;
- -webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-::selection{background:var(--am);color:#12100a}
-
-/* grain */
-.grain{position:fixed;inset:-50%;z-index:9999;pointer-events:none;opacity:.038;
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
-@media (prefers-reduced-motion:no-preference){.grain{animation:gr 700ms steps(3) infinite}}
-@keyframes gr{0%{transform:translate(0,0)}33%{transform:translate(-3%,2%)}66%{transform:translate(2%,-3%)}}
-
-.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(18px,4vw,54px)}
-
-/* nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;mix-blend-mode:difference}
-.navin{max-width:1280px;margin:0 auto;padding:22px clamp(18px,4vw,54px);
- display:flex;justify-content:space-between;align-items:baseline;gap:20px}
-.nlogo{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
-.nlinks{display:flex;gap:clamp(14px,2.2vw,30px);font-family:var(--mono);font-size:11px;
- letter-spacing:.14em;text-transform:uppercase}
-.nlinks a{position:relative;padding-bottom:3px}
-.nlinks a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:currentColor;
- transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
-.nlinks a:hover::after{transform:scaleX(1);transform-origin:left}
-@media(max-width:620px){.nlinks a:not(.keep){display:none}}
-
-/* hero */
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 0;position:relative}
-.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--am);
- display:flex;align-items:center;gap:11px;margin-bottom:clamp(18px,3vw,34px)}
-.eyebrow::before{content:"";width:34px;height:1px;background:var(--am)}
-.hl{font-size:clamp(52px,13.2vw,196px);line-height:.86;letter-spacing:-.045em;font-weight:800;text-transform:uppercase}
-.hl span{display:block;overflow:hidden}
-.hl span i{display:block;font-style:normal;transform:translateY(102%)}
-@media (prefers-reduced-motion:no-preference){.hl span i{animation:up 1.05s var(--ease) forwards}}
-@media (prefers-reduced-motion:reduce){.hl span i{transform:none}}
-.hl span:nth-child(2) i{animation-delay:.07s}
-.hl span:nth-child(3) i{animation-delay:.14s}
-.hl span:nth-child(4) i{animation-delay:.21s}
-@keyframes up{to{transform:translateY(0)}}
-.hl em{font-style:normal;color:var(--am)}
-.herofoot{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;
- margin-top:clamp(28px,5vw,60px);padding-bottom:34px}
-.herofoot p{max-width:44ch;color:var(--tx2);font-size:clamp(15px,1.5vw,19px)}
-.herofoot .meta{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
- color:var(--tx3);text-align:right;line-height:2}
-.scrollcue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-family:var(--mono);
- font-size:10px;letter-spacing:.2em;color:var(--tx3);text-transform:uppercase}
-@media (prefers-reduced-motion:no-preference){.scrollcue{animation:bob 2.4s ease-in-out infinite}}
-@keyframes bob{50%{transform:translate(-50%,7px)}}
-
-/* marquee */
-.mq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 0;overflow:hidden;
- white-space:nowrap;position:relative;background:var(--bg2)}
-.mqin{display:inline-flex;gap:0;will-change:transform}
-@media (prefers-reduced-motion:no-preference){.mqin{animation:mq 46s linear infinite}}
-.mq:hover .mqin{animation-play-state:paused}
-@keyframes mq{to{transform:translateX(-50%)}}
-.mqi{font-family:var(--mono);font-size:13px;letter-spacing:.06em;padding:0 26px;display:inline-flex;
- align-items:center;gap:10px;color:var(--tx2)}
-.mqi b{color:var(--am);font-weight:700}
-.mqi::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--line2);margin-left:26px}
-
-/* sections */
-section{padding:clamp(70px,11vw,150px) 0;position:relative}
-.shead{display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(26px,4vw,56px);flex-wrap:wrap}
-.snum{font-family:var(--mono);font-size:11px;color:var(--am);letter-spacing:.2em}
-.shead h2{font-size:clamp(26px,4.6vw,58px);letter-spacing:-.035em;font-weight:800;text-transform:uppercase;line-height:.95}
-.shead .cnt{font-family:var(--mono);font-size:11px;color:var(--tx3);letter-spacing:.14em;margin-left:auto}
-.sdesc{color:var(--tx2);max-width:62ch;margin:-24px 0 40px;font-size:15.5px}
-
-/* work index */
-.idx{border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:64px 1fr auto;gap:clamp(12px,3vw,40px);align-items:center;
- padding:clamp(20px,3.2vw,38px) 0;border-bottom:1px solid var(--line);position:relative;cursor:pointer;
- transition:padding-left .5s var(--ease)}
-.row::before{content:"";position:absolute;inset:0;background:var(--bg2);opacity:0;
- transition:opacity .4s var(--ease);z-index:-1}
-.row:hover::before,.row:focus-visible::before{opacity:1}
-.row:hover,.row:focus-visible{padding-left:clamp(8px,1.6vw,22px);outline:none}
-.row .rid{font-family:var(--mono);font-size:11px;color:var(--tx3);letter-spacing:.1em;align-self:start;padding-top:8px}
-.rmain{min-width:0}
-.rmain h3{font-size:clamp(21px,3.4vw,42px);letter-spacing:-.028em;font-weight:700;line-height:1.06;
- transition:color .35s var(--ease)}
-.row:hover .rmain h3{color:var(--am)}
-.rmain .blurb{color:var(--tx2);font-size:14.5px;margin-top:9px;max-width:58ch}
-.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
-.tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--tx3);
- border:1px solid var(--line2);border-radius:99px;padding:3px 9px}
-.rnum{text-align:right;flex-shrink:0}
-.rnum b{display:block;font-family:var(--mono);font-size:clamp(16px,2.3vw,29px);color:var(--am);
- font-weight:700;letter-spacing:-.01em;white-space:nowrap}
-.rnum span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;
- color:var(--tx3);margin-top:5px}
-.rlinks{display:flex;gap:12px;justify-content:flex-end;margin-top:12px}
-.rlinks a{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--tx2);
- border-bottom:1px solid var(--line2);padding-bottom:2px;transition:color .3s,border-color .3s}
-.rlinks a:hover{color:var(--am);border-color:var(--am)}
-@media(max-width:820px){
- .row{grid-template-columns:1fr;gap:14px}
- .rnum{text-align:left}.rlinks{justify-content:flex-start}
- .row .rid{padding-top:0}
-}
-
-/* floating hover preview */
-#peek{position:fixed;top:0;left:0;width:340px;height:230px;pointer-events:none;z-index:60;opacity:0;
- transform:translate3d(-9999px,-9999px,0) scale(.9);border-radius:10px;overflow:hidden;
- transition:opacity .35s var(--ease),scale .45s var(--ease);box-shadow:0 24px 70px rgba(0,0,0,.6)}
-#peek.on{opacity:1;scale:1}
-#peek img{width:100%;height:100%;object-fit:cover;display:block}
-.peektile{width:100%;height:100%;background:var(--am);color:#14100a;display:flex;flex-direction:column;
- justify-content:space-between;padding:20px 22px}
-.peektile b{font-family:var(--mono);font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.05;
- word-break:break-word}
-.peektile span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.72}
-@media(hover:none),(max-width:900px){#peek{display:none}}
-
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);
- border:1px solid var(--line)}
-.stat{background:var(--bg);padding:clamp(22px,3.4vw,40px) clamp(16px,2.4vw,28px)}
-.stat b{display:block;font-family:var(--mono);font-size:clamp(34px,6vw,74px);font-weight:800;
- letter-spacing:-.045em;line-height:1;color:var(--am)}
-.stat span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;
- color:var(--tx3);margin-top:12px}
-
-/* about */
-.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,90px);align-items:start}
-@media(max-width:880px){.about{grid-template-columns:1fr}}
-.about p{color:var(--tx2);font-size:clamp(15.5px,1.7vw,20px);margin-bottom:20px;max-width:52ch}
-.about p:first-child{color:var(--tx);font-size:clamp(18px,2.3vw,27px);line-height:1.4;letter-spacing:-.015em}
-.photo{width:100%;aspect-ratio:4/5;background:var(--bg2);border:1px solid var(--line);overflow:hidden;
- display:flex;align-items:center;justify-content:center}
-.photo img{width:100%;height:100%;object-fit:cover;display:block}
-.photo .ph{font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;
- color:var(--tx3);text-align:center;padding:24px;line-height:1.9}
-
-/* contact */
-.big{font-size:clamp(30px,7.4vw,104px);letter-spacing:-.045em;font-weight:800;line-height:1;
- text-transform:uppercase;display:inline-block;position:relative;word-break:break-word}
-.big::after{content:"";position:absolute;left:0;bottom:.06em;width:100%;height:.055em;background:var(--am);
- transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease)}
-.big:hover::after{transform:scaleX(1);transform-origin:left}
-.clinks{display:flex;gap:clamp(16px,3vw,38px);flex-wrap:wrap;margin-top:clamp(28px,5vw,54px);
- font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.clinks a{border-bottom:1px solid var(--line2);padding-bottom:4px;transition:color .3s,border-color .3s}
-.clinks a:hover{color:var(--am);border-color:var(--am)}
-
-footer{border-top:1px solid var(--line);padding:34px 0 46px;display:flex;justify-content:space-between;
- gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
- text-transform:uppercase;color:var(--tx3)}
-footer p{max-width:56ch;text-transform:none;letter-spacing:.02em;font-size:12px;line-height:1.7}
-
-/* reveal, decorative only */
-@media (prefers-reduced-motion:no-preference){
- @supports ((animation-timeline:view()) and (animation-range:entry)){
-  @keyframes rise{from{opacity:0;transform:translateY(28px)}}
-  .rv{animation:rise .9s var(--ease) backwards}
-  .rv{animation-timeline:view();animation-range:entry 0% cover 26%}
- }
-}
-.note{background:var(--am-dk);border:1px solid var(--am);border-left-width:3px;padding:15px 18px;
- font-size:13.5px;color:var(--tx2);margin-top:26px}
-.note b{color:var(--am)}
-</style>
+<meta property="og:url" content="https://winuseii.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d1012'/%3E%3Cpath d='M8 23V9h6a4 4 0 0 1 0 8H8m8 0 6 6' fill='none' stroke='%237fc8e0' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<div class="grain" aria-hidden="true"></div>
-<div id="peek" aria-hidden="true"></div>
+<a class="skip" href="#work">Skip to work</a>
 
-<nav><div class="navin">
- <a href="#top" class="nlogo" id="navName">VINU</a>
- <div class="nlinks">
-  <a href="#work" class="keep">Work</a>
-  <a href="#research" id="navRes" hidden>Research</a>
-  <a href="#about">About</a>
-  <a href="#contact" class="keep">Contact</a>
- </div>
-</div></nav>
+<header class="top">
+  <a class="mark" href="#top" aria-label="Back to top"><span class="mark-box" id="initials">VAR</span><span class="mark-t">Notebook · Robotics and AI</span></a>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a class="cv" id="cv-link" href="#" hidden>Résumé</a>
+  </nav>
+</header>
 
-<div class="wrap" id="top">
- <header class="hero">
-  <div class="eyebrow" id="eyebrow">Robotics / autonomy</div>
-  <h1 class="hl" id="hl"></h1>
-  <div class="herofoot">
-   <p id="tagline"></p>
-   <div class="meta" id="heroMeta"></div>
-  </div>
-  <div class="scrollcue">Scroll</div>
- </header>
-</div>
+<main id="top">
+  <section class="hero sheet" aria-labelledby="name">
+    <div class="margin"><span>§00</span></div>
+    <div class="hero-body">
+      <p class="eyebrow">Portfolio · updated <span id="updated">2026</span></p>
+      <h1 id="name">Vinayak Anilkumar Rajitha</h1>
+      <p class="headline" id="headline">Robotics and AI engineer in training. I build things and measure them.</p>
+      <dl class="meta" id="meta"></dl>
+      <div class="actions">
+        <a class="btn primary" id="log-link" href="https://github.com/winuseii/paths-log">Read the build log <span aria-hidden="true">→</span></a>
+        <a class="btn" id="mail-link" href="mailto:winuseii@gmail.com">Email me</a>
+      </div>
+    </div>
+    <figure class="photo" aria-label="Profile picture">
+      <div class="frame">
+        <i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i>
+        <div class="photo-empty" id="photo-empty" hidden><span id="photo-initials">VAR</span></div>
+      </div>
+      <div class="dim-line" aria-hidden="true"><i></i><span>4 : 5</span><i></i></div>
+      <figcaption class="mono">Fig. 00 · The engineer</figcaption>
+    </figure>
+  </section>
 
-<div class="mq" aria-hidden="true"><div class="mqin" id="mq"></div></div>
+  <section class="sheet" id="work" aria-labelledby="work-h">
+    <div class="margin"><span>§01</span></div>
+    <div class="sheet-body">
+      <header class="sec-head"><h2 id="work-h">Selected work</h2><p class="mono dim">Main projects only. The full working lives in the build log.</p></header>
+      <div class="work" id="projects"></div>
+    </div>
+  </section>
 
-<div class="wrap">
- <section id="work">
-  <div class="shead"><span class="snum">01</span><h2>Selected work</h2><span class="cnt" id="workCnt"></span></div>
-  <p class="sdesc">Each of these produced a measured number, a video, and a public commit. Anything that produced
-  fewer than three of those is in the index at the bottom of the page, not here.</p>
-  <div class="idx" id="work-idx"></div>
-  <div id="workEmpty"></div>
- </section>
+  <section class="sheet" id="skills" aria-labelledby="skills-h">
+    <div class="margin"><span>§02</span></div>
+    <div class="sheet-body">
+      <header class="sec-head"><h2 id="skills-h">Skills</h2><p class="mono dim">What I use, and what I am learning now.</p></header>
+      <dl class="skills" id="skill-list"></dl>
+    </div>
+  </section>
 
- <section id="research" hidden>
-  <div class="shead"><span class="snum">02</span><h2>Research</h2><span class="cnt" id="resCnt"></span></div>
-  <p class="sdesc">Work whose output is something other people can use: an instrument, a dataset, a finding.</p>
-  <div class="idx" id="res-idx"></div>
- </section>
+  <section class="sheet" id="experience" aria-labelledby="exp-h">
+    <div class="margin"><span>§03</span></div>
+    <div class="sheet-body">
+      <header class="sec-head"><h2 id="exp-h">Teams and experience</h2></header>
+      <ol class="timeline" id="exp-list"></ol>
+    </div>
+  </section>
 
- <section id="numbers">
-  <div class="shead"><span class="snum" id="numSec">03</span><h2>By the numbers</h2></div>
-  <div class="stats" id="stats"></div>
- </section>
+  <section class="sheet" id="about" aria-labelledby="about-h">
+    <div class="margin"><span>§04</span></div>
+    <div class="sheet-body about">
+      <header class="sec-head"><h2 id="about-h">About</h2></header>
+      <div class="about-grid">
+        <div class="prose" id="about-text"></div>
+        <aside class="edu" id="edu" aria-label="Education"></aside>
+      </div>
+    </div>
+  </section>
 
- <section id="about">
-  <div class="shead"><span class="snum" id="aboutSec">04</span><h2>About</h2></div>
-  <div class="about">
-   <div id="aboutText"></div>
-   <div class="photo" id="photo"></div>
-  </div>
- </section>
+  <section class="sheet" id="contact" aria-labelledby="contact-h">
+    <div class="margin"><span>§05</span></div>
+    <div class="sheet-body">
+      <header class="sec-head"><h2 id="contact-h">Contact</h2><p class="mono dim">Open to internships, research and interesting builds.</p></header>
+      <a class="big-mail" id="big-mail" href="mailto:winuseii@gmail.com">winuseii@gmail.com</a>
+      <ul class="links" id="links"></ul>
+    </div>
+  </section>
+</main>
 
- <section id="archive">
-  <div class="shead"><span class="snum" id="archSec">05</span><h2>Full index</h2><span class="cnt" id="archCnt"></span></div>
-  <p class="sdesc">Everything, including the early work that predates the rule about stating a metric.
-  Kept visible because an honest record is worth more than a tidy one.</p>
-  <div class="idx" id="arch-idx"></div>
- </section>
+<footer class="foot">
+  <span class="mono" id="foot-name">© 2026 Vinayak Anilkumar Rajitha</span>
+  <span class="mono dim">Built by hand. Measured often.</span>
+</footer>
 
- <section id="contact">
-  <div class="shead"><span class="snum" id="contactSec">06</span><h2>Contact</h2></div>
-  <a class="big" id="emailBig" href="#">email</a>
-  <div class="clinks" id="clinks"></div>
- </section>
-
- <footer>
-  <p id="footNote"></p>
-  <span id="footYear"></span>
- </footer>
-</div>
-
-<script>
-var SEED_SITE={name:"Vinu",handle:"winuseii",role:"Robotics / autonomy",
- tagline:"I build robots and measure what they do.",hero:["BUILDS","THINGS","THAT","MOVE"],
- location:"",available:"",email:"winuseii@gmail.com",github:"",linkedin:"",cv:"",photo:"",
- about:["Add your bio in site.json."],footer:""};
-var SEED_PROJ={entries:[]};
-
-var SITE=SEED_SITE,DATA=SEED_PROJ;
-
-function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
- .replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
-function el(id){return document.getElementById(id);}
-function hasNum(e){return !!(e.number&&String(e.number).trim());}
-
-async function boot(){
- try{
-  var r=await Promise.all([fetch("site.json",{cache:"no-store"}),fetch("projects.json",{cache:"no-store"})]);
-  if(r[0].ok)SITE=Object.assign({},SEED_SITE,await r[0].json());
-  if(r[1].ok)DATA=await r[1].json();
- }catch(e){
-  console.warn("Could not load site.json / projects.json. Serve this folder over http, "+
-  "for example: python -m http.server 8000. Showing defaults.");
- }
- render();
-}
-
-function render(){
- var S=SITE,ents=(DATA.entries||[]).slice();
- ents.sort(function(a,b){return String(b.date||"").localeCompare(String(a.date||""));});
-
- document.title=S.name+" - "+S.role;
- el("navName").textContent=(S.name||"").toUpperCase();
- el("eyebrow").textContent=S.role||"";
- el("hl").innerHTML=(S.hero||[]).map(function(w,i){
-  var t=esc(w);
-  if(i===(S.hero.length-1))t="<em>"+t+"</em>";
-  return "<span><i>"+t+"</i></span>";}).join("");
- el("tagline").textContent=S.tagline||"";
- var meta=[];
- if(S.location)meta.push(esc(S.location));
- if(S.available)meta.push(esc(S.available));
- meta.push("Updated "+new Date().toISOString().slice(0,10));
- el("heroMeta").innerHTML=meta.join("<br>");
-
- var feat=ents.filter(function(e){return e.featured&&hasNum(e)&&e.kind!=="research";});
- var res=ents.filter(function(e){return e.kind==="research"&&hasNum(e);});
- var dropped=ents.filter(function(e){return e.featured&&!hasNum(e);});
- dropped.forEach(function(e){
-  console.warn("EVIDENCE GATE: "+e.id+" is marked featured but has no number, so it is not shown in "+
-  "Selected work. Add the measured value to projects.json.");});
-
- el("work-idx").innerHTML=feat.map(rowHTML).join("");
- el("workCnt").textContent=feat.length?feat.length+" shown":"";
- el("workEmpty").innerHTML=feat.length?"":
-  "<div class='note'><b>Nothing featured yet.</b> An entry appears here once it has a measured number "+
-  "in <code>projects.json</code>. That is the same gate the rest of the system runs on: a number, a video, "+
-  "and a public commit, or it does not count.</div>";
-
- if(res.length){
-  el("research").hidden=false;el("navRes").hidden=false;
-  el("res-idx").innerHTML=res.map(rowHTML).join("");
-  el("resCnt").textContent=res.length+" shown";
-  renumber(true);
- }else{renumber(false);}
-
- el("arch-idx").innerHTML=ents.map(function(e){return rowHTML(e,true);}).join("");
- el("archCnt").textContent=ents.length+" total";
-
- var withNum=ents.filter(hasNum).length;
- var repos={};ents.forEach(function(e){if(e.repo)repos[e.repo]=1;});
- var stats=[[ents.length,"projects shipped"],[withNum,"with measured numbers"],
-  [Object.keys(repos).length,"public repositories"],[res.length,"research outputs"]];
- el("stats").innerHTML=stats.map(function(s){
-  return "<div class='stat rv'><b data-to='"+s[0]+"'>0</b><span>"+s[1]+"</span></div>";}).join("");
-
- el("aboutText").innerHTML=(S.about||[]).map(function(p){return "<p class='rv'>"+esc(p)+"</p>";}).join("");
- el("photo").innerHTML=S.photo?("<img src='"+esc(S.photo)+"' alt='"+esc(S.name)+"' loading='lazy'>"):
-  ("<div class='ph'>Drop a photo at<br>media/photo.jpg<br>then set<br>\"photo\" in site.json</div>");
-
- var mail=S.email||"";
- var eb=el("emailBig");eb.textContent=mail||"add your email";eb.href=mail?("mailto:"+mail):"#";
- var links=[];
- if(S.github)links.push(["GitHub",S.github]);
- if(S.linkedin)links.push(["LinkedIn",S.linkedin]);
- if(S.cv)links.push(["CV",S.cv]);
- el("clinks").innerHTML=links.map(function(l){
-  return "<a href='"+esc(l[1])+"' target='_blank' rel='noopener'>"+esc(l[0])+"</a>";}).join("");
-
- el("footNote").textContent=S.footer||"";
- el("footYear").textContent=String(new Date().getFullYear())+" / "+(S.handle||"");
-
- buildMarquee(ents.filter(hasNum));
- wirePeek();
- countUp();
-}
-
-function renumber(hasRes){
- var order=hasRes?["03","04","05","06"]:["02","03","04","05"];
- var ids=["numSec","aboutSec","archSec","contactSec"];
- for(var i=0;i<ids.length;i++)el(ids[i]).textContent=order[i];
-}
-
-function rowHTML(e,plain){
- var links=[];
- if(e.repo)links.push("<a href='"+esc(e.repo)+"' target='_blank' rel='noopener'>Repo</a>");
- if(e.video)links.push("<a href='"+esc(e.video)+"' target='_blank' rel='noopener'>Video</a>");
- var num=hasNum(e)?
-  ("<b>"+esc(e.number)+"</b><span>"+esc(e.numberLabel||"measured")+"</span>"):
-  ("<b style='color:var(--tx3);font-size:15px'>no number</b><span>not featured</span>");
- var tags=(e.tags||[]).map(function(t){return "<span class='tag'>"+esc(t)+"</span>";}).join("");
- return "<article class='row rv' tabindex='0' data-id='"+esc(e.id)+"' data-media='"+esc(e.media||"")+
-  "' data-num='"+esc(e.number||"")+"' data-lab='"+esc(e.numberLabel||"")+"'>"+
-  "<span class='rid'>"+esc(e.id)+"</span>"+
-  "<div class='rmain'><h3>"+esc(e.title)+"</h3>"+
-  (plain?"":"<p class='blurb'>"+esc(e.blurb||"")+"</p>")+
-  (tags?"<div class='tags'>"+tags+"</div>":"")+"</div>"+
-  "<div class='rnum'>"+num+(links.length?"<div class='rlinks'>"+links.join("")+"</div>":"")+"</div>"+
-  "</article>";
-}
-
-function buildMarquee(list){
- if(!list.length){el("mq").parentNode.style.display="none";return;}
- var one=list.map(function(e){
-  return "<span class='mqi'>"+esc(e.id)+" <b>"+esc(e.number)+"</b> "+esc(e.numberLabel||"")+"</span>";}).join("");
- el("mq").innerHTML=one+one;
-}
-
-/* cursor-following preview */
-function wirePeek(){
- if(window.matchMedia("(hover:none)").matches)return;
- var p=el("peek"),tx=0,ty=0,cx=0,cy=0,on=false,raf=null;
- var reduce=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
- function loop(){
-  cx+=(tx-cx)*(reduce?1:.14);cy+=(ty-cy)*(reduce?1:.14);
-  p.style.transform="translate3d("+(cx-170)+"px,"+(cy-115)+"px,0)";
-  raf=on?requestAnimationFrame(loop):null;
- }
- document.addEventListener("pointermove",function(ev){
-  if(ev.pointerType!=="mouse")return;
-  tx=ev.clientX;ty=ev.clientY;
-  if(!on)return;
-  if(!raf)raf=requestAnimationFrame(loop);
- },{passive:true});
- document.querySelectorAll(".row").forEach(function(row){
-  row.addEventListener("pointerenter",function(ev){
-   if(ev.pointerType&&ev.pointerType!=="mouse")return;
-   var m=row.dataset.media,n=row.dataset.num;
-   if(m)p.innerHTML="<img src='"+esc(m)+"' alt='' loading='lazy'>";
-   else if(n)p.innerHTML="<div class='peektile'><span>"+esc(row.dataset.id)+"</span><b>"+esc(n)+
-    "</b><span>"+esc(row.dataset.lab||"measured")+"</span></div>";
-   else return;
-   cx=tx;cy=ty;on=true;p.classList.add("on");
-   if(!raf)raf=requestAnimationFrame(loop);
-  });
-  row.addEventListener("pointerleave",function(){on=false;p.classList.remove("on");});
-  row.addEventListener("click",function(ev){
-   if(ev.target.closest("a"))return;
-   var a=row.querySelector(".rlinks a");if(a)window.open(a.href,"_blank","noopener");
-  });
-  row.addEventListener("keydown",function(ev){
-   if(ev.key!=="Enter")return;
-   var a=row.querySelector(".rlinks a");if(a)window.open(a.href,"_blank","noopener");
-  });
- });
-}
-
-/* count up */
-function countUp(){
- var nodes=document.querySelectorAll(".stat b[data-to]");
- if(window.matchMedia("(prefers-reduced-motion:reduce)").matches){
-  nodes.forEach(function(n){n.textContent=n.dataset.to;});return;}
- var io=new IntersectionObserver(function(es){
-  es.forEach(function(en){
-   if(!en.isIntersecting)return;
-   io.unobserve(en.target);
-   var to=parseInt(en.target.dataset.to,10)||0,t0=null,dur=1100;
-   function step(ts){
-    if(!t0)t0=ts;
-    var k=Math.min(1,(ts-t0)/dur),eased=1-Math.pow(1-k,3);
-    en.target.textContent=Math.round(to*eased);
-    if(k<1)requestAnimationFrame(step);
-   }
-   requestAnimationFrame(step);
-  });
- },{threshold:.4});
- nodes.forEach(function(n){io.observe(n);});
-}
-boot();
-</script>
+<noscript><p class="noscript">This page fills in its sections with JavaScript. The build log is at github.com/winuseii/paths-log.</p></noscript>
+<script src="js/site.js" defer></script>
 </body>
 </html>

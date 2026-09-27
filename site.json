@@ -1,25 +1,38 @@
 {
-  "name": "Vinu",
-  "handle": "winuseii",
-  "role": "Robotics / autonomy",
-  "tagline": "I build robots and measure what they do.",
-  "hero": [
-    "BUILDS",
-    "THINGS",
-    "THAT",
-    "MOVE"
-  ],
-  "location": "Amrita Vishwa Vidyapeetham, India",
-  "available": "Open to research and internship conversations",
+  "name": "Vinayak Anilkumar Rajitha",
+  "short": "Vinayak",
+  "initials": "VAR",
+  "headline": "Robotics and AI engineer in training. I build things and measure them.",
+  "location": "Amritapuri, Kerala, India",
+  "education": {
+    "school": "Amrita Vishwa Vidyapeetham, Amritapuri",
+    "degree": "B.Tech, Mechanical Engineering",
+    "years": "2025 – present",
+    "grade": "CGPA 8.64 / 10"
+  },
+  "now": "Learning ROS 2 and building Aether, a personal AI assistant that runs on my own laptop.",
+  "photo": "media/avatar.jpg",
+  "photoAlt": "Profile picture",
   "email": "winuseii@gmail.com",
   "github": "https://github.com/winuseii",
-  "linkedin": "",
+  "linkedin": "https://www.linkedin.com/in/winuu",
   "cv": "",
-  "photo": "",
+  "log": "https://github.com/winuseii/paths-log",
   "about": [
-    "Mechanical engineering undergraduate working on autonomy and perception. SLAM, sensor fusion, navigation, and the mechanisms underneath them.",
-    "Everything on this page has a number attached. Not because numbers are impressive on their own, but because a claim without one is untestable, and I would rather you check than take my word for it.",
-    "Currently building toward semantic mobile manipulation: a robot that maps a space it has not seen, is asked in plain language for an object, and goes and picks it up."
+    "I am a second-year mechanical engineering student working my way into robotics and AI. My hands-on work so far is embedded control on Arduino and Raspberry Pi, C++ and Python, and parametric CAD in Fusion 360.",
+    "I prefer to work from first principles: measure the thing instead of trusting the datasheet, build the bad version fast, then make it good. Everything I learn along the way goes into a public log, so you can see the working, not just the result."
   ],
-  "footer": "Every project here shipped with a measured number, a video, and a public commit. Two out of three does not appear on this page."
+  "skills": [
+    { "group": "Programming", "items": ["Python", "C / C++", "MySQL"] },
+    { "group": "Robotics and embedded", "items": ["Arduino", "Raspberry Pi", "GPIO", "PWM"] },
+    { "group": "CAD and design", "items": ["Fusion 360", "AutoCAD", "Blender", "Figma"] },
+    { "group": "Tools", "items": ["Git", "VS Code", "Linux (learning)"] },
+    { "group": "Learning now", "items": ["ROS 2", "Local LLMs", "Context engineering", "NumPy"] }
+  ],
+  "experience": [
+    { "role": "Mechanical design team", "org": "Combat robot (Robowars), Amrita", "when": "Jun 2026 – present", "text": "Modelling subsystems parametrically in Fusion 360 so material-driven wall thicknesses propagate without rebuilding geometry." },
+    { "role": "Chassis design lead", "org": "CrossCrew motocross club (co-founder)", "when": "Nov 2025 – present", "text": "Leading the design of the chassis for the club's first 100cc bike." },
+    { "role": "Mechanical design", "org": "Smart glass-cleaning robot", "when": "Aug 2025", "text": "Designed the vacuum adhesion system and the cleaning mechanism, balancing airflow, surface contact and packaging." },
+    { "role": "Oracle intern", "org": "DP World", "when": "Nov 2024 – Jan 2025", "text": "Wrote and ran SQL against live business data, and validated and reconciled records used for internal reporting." }
+  ]
 }
